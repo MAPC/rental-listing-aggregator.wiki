@@ -1,4 +1,4 @@
-# Questions
+# Aggregator Questions
 
 * How many land on a day? _Or stated as_: How many listings are recorded on when the aggregator process runs?
 > * How many of those listings were also in the prior week?
