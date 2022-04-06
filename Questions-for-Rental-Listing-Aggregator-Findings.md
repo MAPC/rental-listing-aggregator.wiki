@@ -1,10 +1,18 @@
 # Questions
 
-* How many land on a day?
+* How many land on a day? _Or stated as_: How many listings are recorded on when the aggregator process runs?
+> * How many of those listings were also in the prior week?
+> * How many of those listings were not in the prior week? 
+> * What day/time is aggregator set to run
 * How many land in a week?
+> * Do any listings get recorded outside of the day aggregator is kicked off?
+> * How many distinct records are newly posted to craigslist each week?
+> * How many distinct records were posted in a prior week, but seen in the aggregator the week after?
 * Logic for slack app?
+> * Where is this logic located?
+> * Is the intention and logic written to just share all listings captured in one day's run?
+> * Why does the slack not match the postgres query? /Why doesn't the Slack bot count match a count of last_seen from a single day when the aggregator ran?
 * Is there cleaning that happens before or during  the aggregator?
-* Why does the slack not match the postgres query?
 
 ## Calls Made to Craigslist and Processing of Listings
 Fetches results from Craigslist using the url: [https://boston.craigslist.org/jsonsearch/apa?map=1](https://boston.craigslist.org/jsonsearch/apa?map=1)
