@@ -22,6 +22,12 @@ This returns approx 1500~ results that consist of individual listings and `GeoCl
 For each of the results if there is a result that is a `GeoCluster` it makes another request to that URL to get the listings associated with that `GeoCluster`
 <img width="989" alt="Screen Shot 2022-04-05 at 2 48 53 PM" src="https://user-images.githubusercontent.com/12685178/161828361-45dac1c0-20bd-4a49-b87f-cd3e177ea5ec.png">
 
+##What day/time is aggregator set to run the following cron job
+```3 0 * * 3  cd /opt/rental-listing-aggregator/current && RACK_ENV=production /usr/share/rvm/wrappers/ruby-2.7.1/bundle exec rake scraper:scrape 2>&1 | /usr/bin/logger -t rental_listing_aggregator```
+The first record was created at "2022-04-06 04:03" the last was entered at "2022-04-06 12:01"
+There is a 4 hour time difference between rental-listings.mapc.org and pg.mapc.org. Which accounts for the creation date time difference. So the create date should show that this runs between approx 12AM and 6AM. The number of results is reported at 1AM and since the results finish running at 6AM that result set would change numbers.
+
+
 ## Goals of FY22 Digital Tasks
 The intention is to identify listing counts & avg price by bedroom at different stages of the rental listing analysis process. Ideally, we would be able to produce a Sankey like diagram that identifies the interventions and subsequent listing count and avg price by bedroom 
 ![image](https://user-images.githubusercontent.com/2421382/162043882-093425e6-4b5c-46dd-ae89-084d1d444e6b.png)
