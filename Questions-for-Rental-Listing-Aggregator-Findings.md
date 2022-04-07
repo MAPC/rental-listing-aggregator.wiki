@@ -22,10 +22,18 @@ This returns approx 1500~ results that consist of individual listings and `GeoCl
 For each of the results if there is a result that is a `GeoCluster` it makes another request to that URL to get the listings associated with that `GeoCluster`
 <img width="989" alt="Screen Shot 2022-04-05 at 2 48 53 PM" src="https://user-images.githubusercontent.com/12685178/161828361-45dac1c0-20bd-4a49-b87f-cd3e177ea5ec.png">
 
-##What day/time is aggregator set to run the following cron job
+## What day/time is aggregator set to run the following cron job
 ```3 0 * * 3  cd /opt/rental-listing-aggregator/current && RACK_ENV=production /usr/share/rvm/wrappers/ruby-2.7.1/bundle exec rake scraper:scrape 2>&1 | /usr/bin/logger -t rental_listing_aggregator```
 The first record was created at "2022-04-06 04:03" the last was entered at "2022-04-06 12:01"
 There is a 4 hour time difference between rental-listings.mapc.org and pg.mapc.org. Which accounts for the creation date time difference. So the create date should show that this runs between approx 12AM and 6AM. The number of results is reported at 1AM and since the results finish running at 6AM that result set would change numbers.
+
+## Document of progress
+Request is made to CL
+  Request Returned
+    Result count reported from Request to Slack
+    Results pushed to postgres
+      Individual listings pushed directly to postgres
+      Geoclustered listings require extra call that return a subset of individual listing that are then pushed to postgres
 
 
 ## Goals of FY22 Digital Tasks
